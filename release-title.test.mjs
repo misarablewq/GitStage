@@ -9,3 +9,9 @@ test('removes spaces around the milestone title', () => {
 test('keeps spaces between words', () => {
   assert.equal(normalizeTitle('Публичный релиз'), 'Публичный релиз');
 });
+
+test('rejects empty and whitespace-only milestone titles', () => {
+  for (const title of ['', '   ', '\t\n']) {
+    assert.throws(() => normalizeTitle(title), { message: 'Название этапа не может быть пустым' });
+  }
+});
